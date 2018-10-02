@@ -1,5 +1,58 @@
-# OS install and first SSH connection
-TODO
+# OS install and first SSH connection (headless)
+You'll need :
+* Your computer
+* A micro SD card, with an adapter to connect it to your computer
+* A RPi
+* An external wifi (such as your mobile phone, serving as a hotspot), to which your computer is connected
+
+### Flash the OS on the micro SD card
+At first we'll use Raspbian with a graphic interface (Raspbian Stretch with desktop), but in the long term we don't need the graphic interface (Raspbian Stretch Lite will be faster to load, and less bloated).
+* Download the ISO [here](https://www.raspberrypi.org/downloads/raspbian/), or ask Alexandre for it.
+* Unzip it
+* Follow the procedure [here](https://www.raspberrypi.org/documentation/installation/installing-images/README.md), according to your OS (Windows, MacOS, Linux)
+
+### Enable SSH connection
+SSH connections are disabled by default on RPi. But there is a simple and fast solution to activate the SSH. You simply have to create an empty file named _ssh_ in the boot partition (without any extension). We are talking of the boot partition, and not the /boot directory in the main partition of the SD card.
+
+When the Pi is first started, it checks if the file exists and activates the SSH accordingly.
+
+### Connect the Raspberry Pi to your Wi-Fi router
+The SSH connection is now possible but there is still a step to make the Raspberry usable remotely, headless. Of course, I’m talking about making the connection to the router, which is paramount to using the Pi with SSH. It is also possible to connect to the RPi via Ethernet, but we won't do that here (wires will be annoying).
+
+In order to configure the Wi-Fi connection when starting the Pi, we will create the wpa_supplicant.conf file in the boot partition.
+
+The file must contains the following lines:
+```
+country=fr
+update_config=1
+ctrl_interface=/var/run/wpa_supplicant
+
+network={
+ scan_ssid=1
+ ssid="RouterName"
+ psk="Security"
+}
+```
+In the ssid line , you will replace RouterName with the name of your box, for example , Livebox-5678. For the psk field , this corresponds to the security code of your box, so replace Security by the key of your box. And finally the last line corresponds to the security type of your box, usually WPA
+
+### Booting
+The SD card is now ready to be inserted into the Raspberry Pi and to start it without a screen and without a keyboard . All you have to do is login SSH to finalize the configuration of the Raspberry Pi (change of passwords, extend the SD card, etc).
+
+By default, the username is `pi` and the password is `raspberry`. As such, you can login to the RPi with
+```
+ssh pi@raspberrypi
+```
+and enter the default password (`raspberry`).
+
+Next thing to do is change the password of `pi` user to `mecatro`. Then, update all packages on the pi with
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
+This may take a while, and will eat quite a lot of data, so careful if it's your phone hotspot.
+
+
+
 
 # Configuration for remote development
 ### On NetBeans, for C++ development
