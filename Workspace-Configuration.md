@@ -1,19 +1,26 @@
 # Configuration for remote development
 ### On NetBeans, for C++ development
-1. Configure remote development on NetBeans :
-https://netbeans.org/kb/docs/cnd/remotedev-tutorial.html
-2. Add libraries : http://www.raspberry-projects.com/pi/programming-in-c/compilers-and-ides/netbeans-windows/adding-libraries.
-In the _Other options_, add the following :
-    - `-I/usr/local/include` => location of the include files
-    - `-L/usr/local/lib` => location of the library files
-    - `-lwiringPi` => if you want to use the wiring Pi library
-    - `-lpthread` => if you want to use the PWM capabilities of wiringPi
+1. If you don't have NetBeans yet, you can install the C++ version here :
+https://netbeans.org/downloads/
 
-  The entire line is :
-  ```
-  -I/usr/local/include -L/usr/local/lib -lwiringPi -lpthread
-  ```
-3. Allowing root access ? It doesn't seem necessary, but just in case : http://www.raspberry-projects.com/pi/programming-in-c/compilers-and-ides/netbeans-windows/creating-a-new-project. `root` password is `mecatro-root`
+2. Configure remote development on NetBeans ([original tutorial here](https://netbeans.org/kb/docs/cnd/remotedev-tutorial.html), in the _Setting Up the IDE_ section). We will add the RPi as a new host via the ssh protocol, so that when you click _run_, the project will compile on the RPi, and print the output to your computer console.
+    - Go to Services, right-click the C/C++ Build Hosts node and select Add New Host : ![add host](https://netbeans.org/images_www/articles/73/cnd/remote-dev/remotedev-add-host.png)
+
+    - Type the hostname : `raspberrypi`, or if it doesn't work, directly the IP address of the RPi, and click Next.
+    - Type the login : `pi`, and click Next.
+    - When the host is successfully configured, a summary page shows information about the remote host: the platform, hostname, user name to log in, and the tool collections that were found. ![](https://netbeans.org/images_www/articles/73/cnd/remote-dev/remotedev-setup-host-summary.png)
+    - For the _Access project files via_ option, **select SFTP** to use secure file transfer protocol to copy the project files to the remote host.
+    - Click Finish. In the Services window, the new remote host is shown under the C/C++ Build Hosts node. Expand the node for the new host and you should have one or more tool collections in the Tool Collections list. ![](https://netbeans.org/images_www/articles/73/cnd/remote-dev/remotedev-remote-toolchain.png)
+    - In order to run projects on the RPi when you click the green arrow button, you need to edit the _Debug_ (or _Release_, as you want) configuration. For that, click on Debug, and click Customize in the drop-down menu. In the Build section, select the right _Build Host_ : `pi@[hostname]`, where [hostname] is `raspberrypi` or the IP adress you entered earlier.
+
+You should now be able to run a Hello World program.
+
+3. Add libraries ([original tutorial here](http://www.raspberry-projects.com/pi/programming-in-c/compilers-and-ides/netbeans-windows/adding-libraries)). As we will use WiringPi to control the robot, we need to add the required libraries to the configuration options.
+    - In the project tab, **right click the project > Properties > Build > Linker > In the 'Libraries' section press the '…' button > Add Option… > Other Option**. You can now add the following line `-I/usr/local/include -L/usr/local/lib -lwiringPi -lpthread` and click Ok.
+      - `-I/usr/local/include` => location of the include files
+      - `-L/usr/local/lib` => location of the library files
+      - `-lwiringPi` => if you want to use the wiring Pi library
+      - `-lpthread` => if you want to use the PWM capabilities of wiringPi
 
 4. To use the serial port (TXD/RXD) on the RPi, you need to _enable_ it and  _disable the Serial Console_ in raspi-config first.
     - While connected through SSH to the RPi, run `sudo raspi-config`.
@@ -23,8 +30,11 @@ In the _Other options_, add the following :
     - Say **Yes** to _Would you like the serial port hardware to be enabled?_
     - Then _Ok_ and _Finish_
 
+You should now be able to run the TXD/RXD example to transmit/receive characters via these ports !
+
 Other useful links :
 - https://pirobotblog.wordpress.com/2017/03/18/setting-up-netbeans-for-the-raspberry-pi/
+- http://www.raspberry-projects.com/pi/programming-in-c/compilers-and-ides/netbeans-windows/creating-a-new-project. Allowing root access ? It doesn't seem necessary, but just in case. (Note : on one RPi, I've changed the `root` password to `mecatro-root`).
 
 
 ### ON CLion, for C++ development
