@@ -51,8 +51,14 @@ sudo apt-get upgrade
 ```
 This may take a while, and will eat quite a lot of data, so careful if it's your phone hotspot.
 
+### Adding another wifi
+You can change the RPi wifi config so that it connects to other networks, with the following command (via SSH)
+```
+sudo raspi-config
+```
+
 ### Shutting down
-If you need to shut down the RPi, **don't unplug it directly**. Instead, run the following command (via ssh)
+If you need to shut down the RPi, **don't unplug it directly**. Instead, run the following command (via SSH)
 ```
 sudo shutdown now
 ```
