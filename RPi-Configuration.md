@@ -50,3 +50,10 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 This may take a while, and will eat quite a lot of data, so careful if it's your phone hotspot.
+
+### Shutting down
+If you need to shut down the RPi, **don't unplug it directly**. Instead, run the following command (via ssh)
+```
+sudo shutdown now
+```
+The green led will blink for a few seconds, and **once it has stopped blinking** you can safely unplug it.
