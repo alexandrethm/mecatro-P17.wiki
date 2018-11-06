@@ -42,10 +42,9 @@ Other useful links :
 
 https://blog.jetbrains.com/clion/2018/09/initial-remote-dev-support-clion/
 
-1. Install CMake in the RPi, as CLion only supports CMake projects.
-```
-sudo apt-get install cmake
-```
+1. Install CMake in the RPi, as CLion only supports CMake projects. Latest version (3.12) is required, so follow the procedure here
+
+https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line#865294
 
 
 ### On IntelliJ IDEA (Ultimate Edition), for java development
