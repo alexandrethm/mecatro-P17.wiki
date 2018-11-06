@@ -1,4 +1,4 @@
 # Table of contents
 ### Configuration
-* [[RPi Configuration]]
+* [[RPi install]]
 * [[Workspace Configuration]]
