@@ -38,13 +38,19 @@ Other useful links :
 
 
 ### ON CLion, for C++ development
-**Doesn't seem to work yet**
+**Work in progress**
 
-https://blog.jetbrains.com/clion/2018/09/initial-remote-dev-support-clion/
-
-1. Install CMake in the RPi, as CLion only supports CMake projects. Latest version (3.12) is required, so follow the procedure here
-
-https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line#865294
+1. CMake already installed on the RPi ? Otherwise `sudo apt install cmake`.
+2. Wiring Pi configuration :
+    - if not already installed, install it : http://wiringpi.com/download-and-install/
+    - in the `CMakeLists.txt` file, add these lines
+```
+# Configure wiringPi linking with the project
+find_library(WIRINGPI_LIBRARIES NAMES wiringPi)
+# Link against libraries
+target_link_libraries(project_name ${WIRINGPI_LIBRARY}) # This line raises an error, but still makes it work
+```
+and replace `project_name` by the actual project name
 
 
 ### On IntelliJ IDEA (Ultimate Edition), for java development
