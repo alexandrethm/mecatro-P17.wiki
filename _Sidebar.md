@@ -2,3 +2,4 @@
 ### Configuration
 * [[RPi install]]
 * [[Workspace Configuration]]
+* [[AX12 config]]
