@@ -1,5 +1,53 @@
 # Configuration for remote development
-### On NetBeans, for C++ development
+## Preliminary installations
+Don't forget to update packages first with
+```
+sudo apt update
+sudo apt upgrade
+```
+
+Then you'll need to install
+* the wiringPi library : `sudo apt install wiringpi`
+* the dynamixelSDK library, installation is detailed in the IDE configuration of CLion or on their website
+
+If you choose to use CLion, you'll also need to install cmake : `sudo apt install cmake`
+
+
+## IDE Configuration
+### ON CLion, for C++ development
+#### Remote development configuration
+todo
+
+#### DynamixelSDK install
+You should have dynamixelSDK source files at the root of the project (in a folder named `dxl_sdk_cpp_source` for example).
+
+* Sync the source folders on your computer with the raspberry pi (for example you can map the project to `/tmp/your_name`)
+* Build the library on the RPi
+```
+cd PATH/TO/PROJECT/dxl_sdk_cpp_source/build
+sudo make install
+```
+
+The library is now built at 2 locations : 
+`/tmp/alex/dxl_sdk_cpp_source/build/linux_sbc` and `/usr/local/lib` (there should be a file named `libdxl_sbc_cpp.so`).
+
+* You now have to configure the `CMakeLists.txt` file so that the project finds the dynamixelSDK library
+
+```
+set(PROJECT_LINK_LIBS libdxl_sbc_cpp.so)
+link_directories(/usr/local/lib)
+include_directories(dxl_sdk_cpp_source/include/dynamixel_sdk)
+
+add_executable(test_clion ax12_test_simple.cpp ax12_test_simple.h)
+target_link_libraries(test_clion ${PROJECT_LINK_LIBS})
+```
+
+
+***
+Following is deprecated
+
+
+### On NetBeans, for C++ development (difficult workflow with AX12)
 1. If you don't have NetBeans yet, you can install the C++ version here :
 https://netbeans.org/downloads/
 
@@ -35,22 +83,6 @@ You should now be able to run the TXD/RXD example to transmit/receive characters
 Other useful links :
 - https://pirobotblog.wordpress.com/2017/03/18/setting-up-netbeans-for-the-raspberry-pi/
 - http://www.raspberry-projects.com/pi/programming-in-c/compilers-and-ides/netbeans-windows/creating-a-new-project. Allowing root access ? It doesn't seem necessary, but just in case. (Note : on one RPi, I've changed the `root` password to `mecatro-root`).
-
-
-### ON CLion, for C++ development
-**Work in progress**
-
-1. CMake already installed on the RPi ? Otherwise `sudo apt install cmake`.
-2. Wiring Pi configuration :
-    - if not already installed, install it : http://wiringpi.com/download-and-install/
-    - in the `CMakeLists.txt` file, add these lines
-```
-# Configure wiringPi linking with the project
-find_library(WIRINGPI_LIBRARIES NAMES wiringPi)
-# Link against libraries
-target_link_libraries(project_name ${WIRINGPI_LIBRARY}) # This line raises an error, but still makes it work
-```
-and replace `project_name` by the actual project name
 
 
 ### On IntelliJ IDEA (Ultimate Edition), for java development
