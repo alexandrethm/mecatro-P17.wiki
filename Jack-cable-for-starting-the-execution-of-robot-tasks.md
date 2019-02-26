@@ -4,29 +4,29 @@ The cable jack works as a button, it is welded from the inside by connecting the
 
 The interrupt handling code:
 `
-#include <wiringPi.h>
-#include <iostream>
-using namespace std;
+        #include <wiringPi.h>
+        #include <iostream>
+        using namespace std;
 
-#define	BUTTON_PIN	15
+        #define	BUTTON_PIN	15
 
-// We will use 10k ohm resistor with 5V input to the Ground, and a wire to connect BUTTON_PIN to the circuit.
-// The jack cable is connected like a button in series in the circuit.
+        // We will use 10k ohm resistor with 5V input to the Ground, and a wire to connect BUTTON_PIN to the circuit.
+        // The jack cable is connected like a button in series in the circuit.
 
 
-void launch()
-{
-    cout<<"The jack cable is removed"<<endl;
-}
-int main (void)
-{
-    wiringPiSetup ();
-    wiringPiISR (BUTTON_PIN, INT_EDGE_FALLING, &launch);
-    //A falling edge is the high to low transition, launch is a void function called when the jack cable is removed
-    
-    // Here we write what we want to execute before we remove the cable
-    
-    waitForInterrupt(BUTTON_PIN,-1); // -1 means wait forever
-    return 0;
-}
+        void launch()
+        {
+            cout<<"The jack cable is removed"<<endl;
+        }
+        int main (void)
+        {
+            wiringPiSetup ();
+            wiringPiISR (BUTTON_PIN, INT_EDGE_FALLING, &launch);
+            //A falling edge is the high to low transition, launch is a void function called when the jack cable is removed
+
+            // Here we write what we want to execute before we remove the cable
+
+            waitForInterrupt(BUTTON_PIN,-1); // -1 means wait forever
+            return 0;
+        }
 `
