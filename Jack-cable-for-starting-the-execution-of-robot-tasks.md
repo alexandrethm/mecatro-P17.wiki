@@ -1,9 +1,9 @@
-we decided that we will turn on the robot before the start of the match and we'll wait for an interrupt in the program. This frees up the processor to do other tasks while we're waiting for that interrupt.
+We decided that we will turn on the robot before the start of the match and we'll wait for an interrupt in the program. This frees up the processor to do other tasks while we're waiting for that interrupt.
 
-The cable jack works as a button, it is welded from the inside by connecting the two poles negative and positive. When we remove the cable jack, the circuit is falling edge-triggered (high to low transition), it becomes active when the signal goes from high to low, and ignores the low-to-high transition.
+The jack cable works as a button, it is welded from the inside by connecting the negative and positive poles. When we remove the jack cable , the circuit is falling edge-triggered (high to low transition), it becomes active when the signal goes from high to low, and ignores the low-to-high transition.
 
 The interrupt handling code:
-`
+
     #include <wiringPi.h>
     #include <iostream>
     using namespace std;
@@ -29,4 +29,3 @@ The interrupt handling code:
         waitForInterrupt(BUTTON_PIN,-1); // -1 means wait forever
         return 0;
     }
-`
