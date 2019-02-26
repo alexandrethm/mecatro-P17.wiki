@@ -3,7 +3,8 @@ we decided that we will turn on the robot before the start of the match and we'l
 The cable jack works as a button, it is welded from the inside by connecting the two poles negative and positive. When we remove the cable jack, the circuit is falling edge-triggered (high to low transition), it becomes active when the signal goes from high to low, and ignores the low-to-high transition.
 
 The interrupt handling code:
-`#include <wiringPi.h>
+`
+#include <wiringPi.h>
 #include <iostream>
 using namespace std;
 
@@ -20,9 +21,12 @@ void launch()
 int main (void)
 {
     wiringPiSetup ();
-    wiringPiISR (BUTTON_PIN, INT_EDGE_FALLING, &launch);//A falling edge is the high to low transition, launch is a void function called when the jack cable is removed
+    wiringPiISR (BUTTON_PIN, INT_EDGE_FALLING, &launch);
+    //A falling edge is the high to low transition, launch is a void function called when the jack cable is removed
+    
     // Here we write what we want to execute before we remove the cable
-
+    
     waitForInterrupt(BUTTON_PIN,-1); // -1 means wait forever
     return 0;
-}`
+}
+`
