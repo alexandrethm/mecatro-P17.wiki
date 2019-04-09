@@ -1,5 +1,5 @@
 # Configuration for remote development
-## Preliminary installations
+## Preliminary installations (on the raspberry pi)
 Don't forget to update packages first with
 ```
 sudo apt update
@@ -19,12 +19,12 @@ If you choose to use CLion, you'll also need to install cmake : `sudo apt instal
 todo
 
 #### DynamixelSDK install
-You should have dynamixelSDK source files at the root of the project (in a folder named `dxl_sdk_cpp_source` for example).
+You should have dynamixelSDK source files in your project directory (inside `libs/dxl_sdk_cpp_source` for example).
 
 * Sync the source folders on your computer with the raspberry pi (for example you can map the project to `/tmp/your_name`)
 * Build the library on the RPi
 ```
-cd PATH/TO/PROJECT/dxl_sdk_cpp_source/build
+cd PATH/TO/PROJECT/libs/dxl_sdk_cpp_source/build
 sudo make install
 ```
 
@@ -36,12 +36,28 @@ The library is now built at 2 locations :
 ```
 set(PROJECT_LINK_LIBS libdxl_sbc_cpp.so)
 link_directories(/usr/local/lib)
-include_directories(dxl_sdk_cpp_source/include/dynamixel_sdk)
+include_directories(libs/dxl_sdk_cpp_source/include/dynamixel_sdk)
 
 add_executable(test_clion ax12_test_simple.cpp ax12_test_simple.h)
 target_link_libraries(test_clion ${PROJECT_LINK_LIBS})
 ```
+#### BehaviorTree.CPP install
+You need to put the library headers ([https://github.com/BehaviorTree/BehaviorTree.CPP/tree/master/include](this folder)) in your project directory, for instance inside the `libs` directory.
+You can then include the library in the CMakeLists.txt file, with this line (assuming you've renamed the `
+include` directory as `behaviortree_headers`) :
+```
+include_directories(libs/behaviortree_headers) # location of BehaviorTree headers
+```
+Then install required libraries (on the raspberry pi)
+```
+sudo apt-get install libzmq3-dev libdw-dev
+```
 
+You can now use the BehaviorTree library after including it in your headers files
+```
+#include "behaviortree_cpp/behavior_tree.h"
+using namespace BT;
+```
 
 ***
 Following is deprecated
