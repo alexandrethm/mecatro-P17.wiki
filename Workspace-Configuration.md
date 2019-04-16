@@ -42,7 +42,7 @@ add_executable(test_clion ax12_test_simple.cpp ax12_test_simple.h)
 target_link_libraries(test_clion ${PROJECT_LINK_LIBS})
 ```
 #### BehaviorTree.CPP install
-You need to put the library headers ([https://github.com/BehaviorTree/BehaviorTree.CPP/tree/master/include](this folder)) in your project directory, for instance inside the `libs` directory.
+You need to put the library headers ([this folder](https://github.com/BehaviorTree/BehaviorTree.CPP/tree/master/include)) in your project directory, for instance inside the `libs` directory.
 You can then include the library in the CMakeLists.txt file, with this line (assuming you've renamed the `
 include` directory as `behaviortree_headers`) :
 ```
