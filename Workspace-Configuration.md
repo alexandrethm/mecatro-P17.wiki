@@ -31,16 +31,6 @@ sudo make install
 The library is now built at 2 locations : 
 `/tmp/alex/dxl_sdk_cpp_source/build/linux_sbc` and `/usr/local/lib` (there should be a file named `libdxl_sbc_cpp.so`).
 
-* You now have to configure the `CMakeLists.txt` file so that the project finds the dynamixelSDK library
-
-```
-set(PROJECT_LINK_LIBS libdxl_sbc_cpp.so)
-link_directories(/usr/local/lib)
-include_directories(libs/dxl_sdk_cpp_source/include/dynamixel_sdk)
-
-add_executable(test_clion ax12_test_simple.cpp ax12_test_simple.h)
-target_link_libraries(test_clion ${PROJECT_LINK_LIBS})
-```
 #### BehaviorTree.CPP install
 You need to put the library headers ([this folder](https://github.com/BehaviorTree/BehaviorTree.CPP/tree/master/include)) in your project directory, for instance inside the `libs` directory.
 You can then include the library in the CMakeLists.txt file, with this line (assuming you've renamed the `
@@ -67,6 +57,30 @@ You can now use the BehaviorTree library after including it in your headers file
 ```
 #include "behaviortree_cpp/behavior_tree.h"
 using namespace BT;
+```
+
+#### CMakeLists.txt
+This file allows the project to find the different libraries you use (dynamixel, wiringPi or behaviortree.CPP). In the end, you need to add these lines
+
+```
+# Add libraries to the list
+# - libdxl_sbc_cpp.so for dynamixelSDK (after installation, the binary should be in /usr/local/lib
+# - wiringPi for regular wiringPi utilities
+# - wiringPiDev for drivers such as lcd.h
+set(PROJECT_LINK_LIBS libdxl_sbc_cpp.so libbehaviortree_cpp_v3.so wiringPi wiringPiDev)
+link_directories(/usr/local/lib) # location of the binaries (.so)
+include_directories(libs/dxl_sdk_cpp_source/include/dynamixel_sdk) # location of dynamixelSDK headers
+include_directories(libs/behaviortree_headers) # location of BehaviorTree headers
+
+# Do not forget to add source files to this list
+set(SOURCE_FILES
+        src/file_name.cpp
+        src/file_name2.cpp
+        )
+
+# Link everything to the project
+add_executable(test_clion ax12_test_simple.cpp ax12_test_simple.h)
+target_link_libraries(test_clion ${PROJECT_LINK_LIBS})
 ```
 
 ***
