@@ -53,6 +53,16 @@ Then install required libraries (on the raspberry pi)
 sudo apt-get install libzmq3-dev libdw-dev
 ```
 
+Now you need to compile the library. On the RPi, download the repository : `git clone https://github.com/BehaviorTree/BehaviorTree.CPP.git` (in any directory ?).
+Then compile the library to install it globally
+```
+cd BehaviorTree.CPP-master
+mkdir build
+cd build
+cmake ..
+sudo make install
+```
+
 You can now use the BehaviorTree library after including it in your headers files
 ```
 #include "behaviortree_cpp/behavior_tree.h"
