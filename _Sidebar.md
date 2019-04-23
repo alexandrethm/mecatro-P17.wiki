@@ -6,3 +6,4 @@
 ### Useful information
 * [[AX12 config]]
 * [[Jack cable]]
+* [[Wiring Schema]]
