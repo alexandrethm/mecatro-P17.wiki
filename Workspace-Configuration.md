@@ -58,6 +58,7 @@ You can now use the BehaviorTree library after including it in your headers file
 #include "behaviortree_cpp/behavior_tree.h"
 using namespace BT;
 ```
+**Note : it seems that including the BT library after wiringPi causes errors, so make sure to include it first, in your main file.**
 
 #### CMakeLists.txt
 This file allows the project to find the different libraries you use (dynamixel, wiringPi or behaviortree.CPP). In the end, you need to add these lines
@@ -123,25 +124,3 @@ You should now be able to run the TXD/RXD example to transmit/receive characters
 Other useful links :
 - https://pirobotblog.wordpress.com/2017/03/18/setting-up-netbeans-for-the-raspberry-pi/
 - http://www.raspberry-projects.com/pi/programming-in-c/compilers-and-ides/netbeans-windows/creating-a-new-project. Allowing root access ? It doesn't seem necessary, but just in case. (Note : on one RPi, I've changed the `root` password to `mecatro-root`).
-
-
-### On IntelliJ IDEA (Ultimate Edition), for java development
-Install Embedded Linux JVM Debugger Plugin for IntelliJ IDEA :
-https://github.com/asebak/embeddedlinux-jvmdebugger-intellij
-
-1. Create new empty _Raspberry Pi_ project (we'll use java 1.8). Enter `main.java` as Base Package.
-2. Edit the current Run configuration and enter :
-    - The RPi IP adress for `Hostname`
-    - The user (`pi`) for `Username`
-    - The password (`mecatro`) for `Password`
-3. Update pi4j library, as only the 1.2-SNAPSHOT version supports RPi 3B+. Download the zip at http://pi4j.com/download.html, unzip it, and replace the `lib` folder in the IntelliJ project. It contains the sources of pi4j-1.2-SNAPSHOT.
-
-**Still missing javadoc inside the IDE**
-
-
-### On PyCharm (for python development)
-https://www.jetbrains.com/help/pycharm/remote-development-on-raspberry-pi.html
-
-1. Create new _Pure Python_ project.
-2. Configure the Project Interpreter by adding a new remote one. Choose SSH and specify RPi credentials. **Note : use `/usr/bin/python3` as the interpreter path (otherwise default is python2).**
-3. Add a path mapping to synchronize the local directory with the RPi. For exemple take `/Users/john/development/school/mecatro` as Local Path, and `/home/pi/mecatro` as Remote Path.
