@@ -12,7 +12,8 @@ At first we'll use Raspbian with a graphic interface (Raspbian Stretch with desk
 * Follow the procedure [here](https://www.raspberrypi.org/documentation/installation/installing-images/README.md), according to your OS (Windows, MacOS, Linux)
 
 ### Enable SSH connection
-SSH connections are disabled by default on RPi. But there is a simple and fast solution to activate the SSH. You simply have to create an empty file named _ssh_ in the boot partition (without any extension). We are talking of the boot partition, and not the /boot directory in the main partition of the SD card.
+SSH connections are disabled by default on RPi. But there is a simple and fast solution to activate the SSH. You simply have to create an empty file named _ssh_ in the boot partition (without any extension).
+For instance, on macOS : `touch /Volumes/boot/ssh`.
 
 When the Pi is first started, it checks if the file exists and activates the SSH accordingly.
 
@@ -33,7 +34,7 @@ network={
  psk="Security"
 }
 ```
-In the ssid line , you will replace RouterName with the name of your box, for example , Livebox-5678. For the psk field , this corresponds to the security code of your box, so replace Security by the key of your box. And finally the last line corresponds to the security type of your box, usually WPA
+In the ssid line , you will replace RouterName with the name of your box, for example, Livebox-5678. For the psk field , this corresponds to the security code of your box, so replace Security by the key of your box. 
 
 ### Booting
 The SD card is now ready to be inserted into the Raspberry Pi and to start it without a screen and without a keyboard . All you have to do is login SSH to finalize the configuration of the Raspberry Pi (change of passwords, extend the SD card, etc).
@@ -44,7 +45,12 @@ ssh pi@raspberrypi
 ```
 and enter the default password (`raspberry`).
 
-Next thing to do is change the password of `pi` user to `mecatro`. Then, update all packages on the pi with
+Next thing to do is change the password of `pi` user to `mecatro`
+```
+sudo passwd pi
+``` 
+
+Then, update all packages on the pi with
 ```
 sudo apt-get update
 sudo apt-get upgrade
@@ -56,6 +62,15 @@ You can change the RPi wifi config so that it connects to other networks, with t
 ```
 sudo raspi-config
 ```
+
+### Enabling serial connection
+To use the serial port (TXD/RXD) on the RPi, you need to _enable_ it and  _disable the Serial Console_ in raspi-config first.
+    - While connected through SSH to the RPi, run `sudo raspi-config`.
+    - Then go to _5. Interfacing options_
+    - Select _P6 Serial_
+    - Say **No** to _Would you like a login shell to be accessible over serial?_
+    - Say **Yes** to _Would you like the serial port hardware to be enabled?_
+    - Then _Ok_ and _Finish_
 
 ### Shutting down
 If you need to shut down the RPi, **don't unplug it directly**. Instead, run the following command (via SSH)
