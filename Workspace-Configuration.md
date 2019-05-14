@@ -33,19 +33,13 @@ The library is now built at 2 locations :
 `/tmp/alex/dxl_sdk_cpp_source/build/linux_sbc` and `/usr/local/lib` (there should be a file named `libdxl_sbc_cpp.so`).
 
 #### BehaviorTree.CPP install
-You need to put the library headers ([this folder](https://github.com/BehaviorTree/BehaviorTree.CPP/tree/master/include)) in your project directory, for instance inside the `libs` directory.
-You can then include the library in the CMakeLists.txt file, with this line (assuming you've renamed the `
-include` directory as `behaviortree_headers`) :
-```
-include_directories(libs/behaviortree_headers) # location of BehaviorTree headers
-```
-Then install required libraries (on the raspberry pi)
+First install required libraries (on the raspberry pi)
 ```
 sudo apt-get install libzmq3-dev libdw-dev
 ```
 
-Now you need to compile the library. On the RPi, download the repository : `git clone https://github.com/BehaviorTree/BehaviorTree.CPP.git` (in any directory ?).
-Then compile the library to install it globally
+You need to put the library headers ([this folder](https://github.com/BehaviorTree/BehaviorTree.CPP/tree/master/include)) in your project directory, for instance inside the `libs` directory.
+Now you need to compile the library. On the RPi (synced with the computer), in the `libs` directory, compile the library to install it globally
 ```
 cd BehaviorTree.CPP-master
 mkdir build
@@ -54,11 +48,6 @@ cmake ..
 sudo make install
 ```
 
-You can now use the BehaviorTree library after including it in your headers files
-```
-#include "behaviortree_cpp/behavior_tree.h"
-using namespace BT;
-```
 **Note : it seems that including the BT library after wiringPi causes errors, so make sure to include it first, in your main file.**
 
 #### CMakeLists.txt
