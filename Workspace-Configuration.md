@@ -17,6 +17,7 @@ If you choose to use CLion, you'll also need to install cmake : `sudo apt instal
 ### ON CLion, for C++ development
 #### Remote development configuration
 todo
+Make sure that the deployment path is /home/pi/mecatro_P17
 
 #### DynamixelSDK install
 You should have dynamixelSDK source files in your project directory (inside `libs/dxl_sdk_cpp_source` for example).
@@ -24,7 +25,7 @@ You should have dynamixelSDK source files in your project directory (inside `lib
 * Sync the source folders on your computer with the raspberry pi (for example you can map the project to `/tmp/your_name`)
 * Build the library on the RPi
 ```
-cd PATH/TO/PROJECT/libs/dxl_sdk_cpp_source/build
+cd ~/mecatro_P17/libs/dxl_sdk_cpp_source/build/linux_sbc
 sudo make install
 ```
 
