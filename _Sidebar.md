@@ -8,3 +8,4 @@
 * [[Jack cable]]
 * [[Wiring Schema]]
 * [[Xbee On Raspberry PI]]
+* [[GPIO pins and commands]]
