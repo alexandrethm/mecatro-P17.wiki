@@ -2,7 +2,7 @@
 ## Grand Robot
 ### Liaisons série
 - Base roulante Kangaroo
-- Un module Xbee, relié via une liaison série (?)
+- Un module Xbee
 - écran LCD
 - encodeur ??
 
