@@ -4,6 +4,7 @@
 - Base roulante Kangaroo
 - Un module Xbee, relié via une liaison série (?)
 - écran LCD
+- encodeur ??
 
 ### Pins GPIO
 - Moteur CC pour la pompe, commandé par un relai (écriture)
@@ -14,7 +15,6 @@
 
 ### Autres liaisons
 - Un port USB USB2AX, pour commander les 5 AX-12
-- encodeur ??
 
 ## Petit Robot
 ### Liaisons série
@@ -23,8 +23,7 @@
 ### Pins GPIO
 - Câble jack de démarrage (lecture)
 - 2 ultrasons (idem grand robot)
+- (éventuellement : 6 infrarouges : 2 câbles 0/5V pour tous les IR, puis 1 câble (on/off) pour chaque IR, pour lire le résultat)
 
 ### Autres liaisons
 - Un port USB USB2AX, pour commander 4 AX-12
-- 2 ultrasons
-- (éventuellement : 6 infrarouges : 2 câbles 0/5V pour tous les IR, puis 1 câble (on/off) pour chaque IR, pour lire le résultat)
