@@ -2,6 +2,11 @@ We decided that we will turn on the robot before the start of the match and we'l
 
 The jack cable works as a button, it is welded from the inside by connecting the negative and positive poles. When we remove the jack cable , the circuit is falling edge-triggered (high to low transition), it becomes active when the signal goes from high to low, and ignores the low-to-high transition.
 
+Pull-up resistors are not a special kind of resistors; they are simple fixed-value resistors connected between the voltage supply (usually +5V) and the appropriate pin, which results in defining the input or output voltage in the absence of a driving signal. A typical pull-up resistor value is 4.7kΩ
+( Read more http://www.resistorguide.com/pull-up-resistor_pull-down-resistor/ )
+
+![http://www.resistorguide.com/pull-up-resistor_pull-down-resistor/]( http://www.resistorguide.com/pictures/pull-up-resistor.png)
+
 The interrupt handling code:
 
     #include <wiringPi.h>
@@ -9,10 +14,6 @@ The interrupt handling code:
     using namespace std;
 
     #define	BUTTON_PIN	15
-
-    // We will use 10k ohm resistor with 5V input to the Ground, and a wire to connect BUTTON_PIN to the circuit.
-    // The jack cable is connected like a button in series in the circuit.
-
 
     void launch()
     {
