@@ -22,7 +22,7 @@ The interrupt handling code:
     int main (void)
     {
         wiringPiSetup ();
-        wiringPiISR (BUTTON_PIN, INT_EDGE_FALLING, &launch);
+        wiringPiISR (BUTTON_PIN, INT_EDGE_RISING, &launch);
         //A falling edge is the high to low transition, launch is a void function called when the jack cable is removed
 
         // Here we write what we want to execute before we remove the cable
