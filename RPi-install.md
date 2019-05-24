@@ -29,17 +29,17 @@ update_config=1
 ctrl_interface=/var/run/wpa_supplicant
 
 network={
-    ssid="HomeOneSSID"
-    psk="passwordOne"
+    ssid="Asus wifi"
+    psk="12345678"
     priority=1
-    id_str="homeOne"
+    id_str="ibrahim"
 }
 
 network={
-    ssid="HomeTwoSSID"
-    psk="passwordTwo"
+    ssid="Alexandre"
+    psk="alexandre"
     priority=2
-    id_str="homeTwo"
+    id_str="alexandre"
 }
 ```
 In the ssid line , you will replace RouterName with the name of your box, for example, Livebox-5678. For the psk field , this corresponds to the security code of your box, so replace Security by the key of your box. 
