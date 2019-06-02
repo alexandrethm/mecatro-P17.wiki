@@ -5,6 +5,7 @@
 * [[Workspace Configuration]]
 * [[Components and wiring]]
 ### Using the components
+* [[Kangaroo & Sabertooth]]
 * [[AX12 config]]
 * [[Jack cable]]
 * [[Xbee On Raspberry PI]]
